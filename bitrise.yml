@@ -333,6 +333,7 @@ workflows:
         - build_api_token: $BITRISE_BUILD_API_TOKEN
         - permanent_download_url_map_format: "{{range $index, $element := .}}{{if eq $index 0}}{{$element.URL}}{{end}}{{end}}"
         - deploy_path: ./ipas/ios-simple-objc.ipa
+        - is_enable_public_page: "true"
         - debug_mode: "true"
     - bundle::validate_urls: { }
     - path::./:
@@ -344,6 +345,7 @@ workflows:
         - permanent_download_url_map_format: "{{range $index, $element := .}}{{if eq $index 0}}{{$element.URL}}{{end}}{{end}}"
         - deploy_path: ./ipas/ios-simple-objc.ipa
         - pipeline_intermediate_files: ./ipas/ios-simple-objc.ipa:IPA
+        - is_enable_public_page: "true"
         - debug_mode: "true"
     - bundle::validate_urls: { }
 

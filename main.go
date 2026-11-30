@@ -273,13 +273,11 @@ func logPublicPageState(config Config, logger log.Logger) {
 		return
 	}
 
-	logger.Println()
-	logger.Infof("Public install page is disabled (is_enable_public_page: false).")
-	if config.NotifyEmailList != "" {
+	if strings.TrimSpace(config.NotifyEmailList) != "" {
+		logger.Println()
 		logger.Warnf("notify_email_list is set, but no email will be sent to these addresses: email notifications to custom addresses require the public install page.")
 		logger.Warnf("Recommended: add these people to the app (for example with the Testers role) and notify them with notify_user_groups or always_notify_user_groups instead.")
 	}
-	logger.Printf("Notified users (notify_user_groups, always_notify_user_groups) will get a link to the artifact's private details page, which requires a Bitrise login.")
 }
 
 func exportInstallPages(artifactURLCollection ArtifactURLCollection, config Config, exporter export.Exporter, logger log.Logger) error {
@@ -290,16 +288,13 @@ func exportInstallPages(artifactURLCollection ArtifactURLCollection, config Conf
 			return fmt.Errorf("failed to export BITRISE_PUBLIC_INSTALL_PAGE_URL: %s", err)
 		}
 		logger.Printf("The public install page url is now available in the Environment Variable: BITRISE_PUBLIC_INSTALL_PAGE_URL (value: %s)\n", pages[0].URL)
+		logger.Warnf("Anyone with a public install page url can install the app, without logging in to Bitrise. Share it only with people you trust.")
 
 		value, err := exportMapEnvironment("Public Install Page template", config.PublicInstallPageMapFormat, "PublicInstallPageMap", "BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP", pages, exporter, logger)
 		if err != nil {
 			return fmt.Errorf("failed to export BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP, error: %s", err)
 		}
 		logger.Printf("A map of deployed files and their public install page urls is now available in the Environment Variable: BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP (value: %s)", value)
-	}
-	if !config.IsPublicPageEnabled {
-		logger.Printf("BITRISE_PUBLIC_INSTALL_PAGE_URL and BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP are not set, because is_enable_public_page is false.")
-		logger.Printf("Hint: use BITRISE_ARTIFACT_DETAILS_PAGE_URL (or BITRISE_ARTIFACT_DETAILS_PAGE_URL_MAP) to share a link to the artifact's private details page (Bitrise login required), for example in Slack messages.")
 	}
 	if len(artifactURLCollection.PermanentDownloadURLs) > 0 {
 		pages := mapURLsToInstallPages(artifactURLCollection.PermanentDownloadURLs)
@@ -308,6 +303,7 @@ func exportInstallPages(artifactURLCollection ArtifactURLCollection, config Conf
 			return fmt.Errorf("failed to export BITRISE_PERMANENT_DOWNLOAD_URL_MAP: %s", err)
 		}
 		logger.Printf("A map of deployed files and their permanent download urls is now available in the Environment Variable: BITRISE_PERMANENT_DOWNLOAD_URL_MAP (value: %s)", value)
+		logger.Printf("Permanent download urls don't expire, but only the app's team members can open them after logging in to Bitrise.")
 	}
 	if len(artifactURLCollection.DetailsPageURLs) > 0 {
 		pages := mapURLsToInstallPages(artifactURLCollection.DetailsPageURLs)
@@ -316,6 +312,7 @@ func exportInstallPages(artifactURLCollection ArtifactURLCollection, config Conf
 			return fmt.Errorf("failed to export BITRISE_ARTIFACT_DETAILS_PAGE_URL: %s", err)
 		}
 		logger.Printf("The artifact details page url is now available in the Environment Variable: BITRISE_ARTIFACT_DETAILS_PAGE_URL (value: %s)\n", pages[0].URL)
+		logger.Printf("The artifact details page is the private install page: only the app's team members can open it after logging in to Bitrise. Share this url (for example, in a Slack message) to give your team access to the build.")
 
 		value, err := exportMapEnvironment("Details Page URL template", config.DetailsPageURLMapFormat, "DetailsPageURLMap", "BITRISE_ARTIFACT_DETAILS_PAGE_URL_MAP", pages, exporter, logger)
 		if err != nil {
