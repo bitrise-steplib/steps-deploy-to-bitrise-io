@@ -52,9 +52,9 @@ func (c ZipComparator) newZipDescriptor(pth string) (map[string]zipFileInfo, err
 
 	for _, f := range files {
 		info := zipFileInfo{
-			UncompressedSize64: f.FileHeader.UncompressedSize64,
-			CRC32:              f.FileHeader.CRC32,
-			Name:               f.FileHeader.Name,
+			UncompressedSize64: f.UncompressedSize64,
+			CRC32:              f.CRC32,
+			Name:               f.Name,
 		}
 
 		descriptor[info.Name] = info
@@ -139,19 +139,19 @@ func (r compareResult) String() string {
 	if len(r.removed) > 0 {
 		builder.WriteString("removed files:\n")
 		for _, pth := range r.removed {
-			builder.WriteString(fmt.Sprintf("- %s\n", pth))
+			fmt.Fprintf(&builder, "- %s\n", pth)
 		}
 	}
 	if len(r.changed) > 0 {
 		builder.WriteString("changed files:\n")
 		for _, pth := range r.changed {
-			builder.WriteString(fmt.Sprintf("- %s\n", pth))
+			fmt.Fprintf(&builder, "- %s\n", pth)
 		}
 	}
 	if len(r.added) > 0 {
 		builder.WriteString("added files:\n")
 		for _, pth := range r.added {
-			builder.WriteString(fmt.Sprintf("- %s\n", pth))
+			fmt.Fprintf(&builder, "- %s\n", pth)
 		}
 	}
 	return builder.String()
