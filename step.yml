@@ -33,10 +33,10 @@ description: |-
 
   If you need to share builds with people who can't be added to your Bitrise app, you can fall back to a public install page. For more information, see [Bitrise OTA app deployment](https://docs.bitrise.io/en/bitrise-ci/deploying/bitrise-ota-app-deployment).
 
-  1. Set the **Enable public page for the App?** input to `true` (default: `false`). It creates a public install page with a long and random URL. Anyone with the URL can download the app, so prefer the private install page whenever possible.
+  1. Set the **Enable public page for the App?** input to `true` (default: `false`). It creates a public install page with a long and random URL. Anyone with the link can download the app, so prefer the private install page whenever possible.
   Public install pages are available for APKs and for Ad Hoc, Development and Enterprise IPAs. App Store IPAs never get a public install page.
   Ad Hoc and Development IPAs can only be installed on registered test devices, see [Installing an IPA file from the public install page](https://docs.bitrise.io/en/bitrise-ci/deploying/ios-deployment/installing-an-ipa-file-from-the-public-install-page).
-  2. Optionally, set the **Notify: Emails** sensitive input. It sends the public install URL in an email to the email addresses provided here. The recipients do not have to be in your Bitrise team. If you're adding multiple email address, make sure to separate them with commas.
+  2. Optionally, set the **Notify: Emails** sensitive input. It sends a link to the public install page in an email to the email addresses provided here. The recipients do not have to be in your Bitrise team. If you're adding multiple email address, make sure to separate them with commas.
   Please note that if the email address is associated with a Bitrise account, the user must be [watching](https://devcenter.bitrise.io/builds/configuring-notifications/#watching-an-app) the app. While the public install page is disabled, this input is ignored.
   3. The public install page URLs are exported in the `BITRISE_PUBLIC_INSTALL_PAGE_URL` and `BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP` outputs. With the **Format for the BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP output** input, you can customize the output format of the public install page's multiple artifact URLs so that the next Step can render the output (for example, our **Send a Slack message** Step).
   Provide a language template description using [https://golang.org/pkg/text/template](https://golang.org/pkg/text/template) so that the **Deploy to Bitrise.io** Step can build the required custom output.
@@ -213,7 +213,7 @@ inputs:
       If this option is enabled, a public install page
       will be available with a long and random URL which can be shared
       with others who are not registered on Bitrise.
-      Anyone with the URL can download the app.
+      Anyone with the link can download the app.
       The recommended way to share builds is to add testers to the app (for example
       with the Testers role) and notify them with the **Notify: User Roles** input:
       they receive a link to the artifact's private details page instead.
@@ -223,7 +223,7 @@ inputs:
 
       If this option is disabled (default), the **Notify: Emails** option will
       be ignored and the **Notify: User Roles** users will receive a link to the
-      artifact's details page (Bitrise login required) instead of the public page's URL.
+      artifact's details page (Bitrise login required) instead of a link to the public install page.
     is_required: true
     value_options:
     - "true"

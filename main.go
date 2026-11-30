@@ -288,7 +288,7 @@ func exportInstallPages(artifactURLCollection ArtifactURLCollection, config Conf
 			return fmt.Errorf("failed to export BITRISE_PUBLIC_INSTALL_PAGE_URL: %s", err)
 		}
 		logger.Printf("The public install page url is now available in the Environment Variable: BITRISE_PUBLIC_INSTALL_PAGE_URL (value: %s)\n", pages[0].URL)
-		logger.Warnf("Anyone with a public install page url can install the app, without logging in to Bitrise. Share it only with people you trust.")
+		logger.Warnf("Anyone with a public install page link can install the app, without logging in to Bitrise. Share it only with people you trust.")
 
 		value, err := exportMapEnvironment("Public Install Page template", config.PublicInstallPageMapFormat, "PublicInstallPageMap", "BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP", pages, exporter, logger)
 		if err != nil {
@@ -303,7 +303,7 @@ func exportInstallPages(artifactURLCollection ArtifactURLCollection, config Conf
 			return fmt.Errorf("failed to export BITRISE_PERMANENT_DOWNLOAD_URL_MAP: %s", err)
 		}
 		logger.Printf("A map of deployed files and their permanent download urls is now available in the Environment Variable: BITRISE_PERMANENT_DOWNLOAD_URL_MAP (value: %s)", value)
-		logger.Printf("Permanent download urls don't expire, but only the app's team members can open them after logging in to Bitrise.")
+		logger.Printf("Permanent download links don't expire, but only the app's team members can open them after logging in to Bitrise.")
 	}
 	if len(artifactURLCollection.DetailsPageURLs) > 0 {
 		pages := mapURLsToInstallPages(artifactURLCollection.DetailsPageURLs)
@@ -312,7 +312,7 @@ func exportInstallPages(artifactURLCollection ArtifactURLCollection, config Conf
 			return fmt.Errorf("failed to export BITRISE_ARTIFACT_DETAILS_PAGE_URL: %s", err)
 		}
 		logger.Printf("The artifact details page url is now available in the Environment Variable: BITRISE_ARTIFACT_DETAILS_PAGE_URL (value: %s)\n", pages[0].URL)
-		logger.Printf("The artifact details page is the private install page: only the app's team members can open it after logging in to Bitrise. Share this url (for example, in a Slack message) to give your team access to the build.")
+		logger.Printf("The artifact details page is the private install page: only the app's team members can open it after logging in to Bitrise. Share this link (for example, in a Slack message) to give your team access to the build.")
 
 		value, err := exportMapEnvironment("Details Page URL template", config.DetailsPageURLMapFormat, "DetailsPageURLMap", "BITRISE_ARTIFACT_DETAILS_PAGE_URL_MAP", pages, exporter, logger)
 		if err != nil {
