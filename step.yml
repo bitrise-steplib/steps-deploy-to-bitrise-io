@@ -37,7 +37,7 @@ description: |-
   Public install pages are available for APKs and for Ad Hoc, Development and Enterprise IPAs. App Store IPAs never get a public install page.
   Ad Hoc and Development IPAs can only be installed on registered test devices, see [Installing an IPA file from the public install page](https://docs.bitrise.io/en/bitrise-ci/deploying/ios-deployment/installing-an-ipa-file-from-the-public-install-page).
   2. Optionally, set the **Notify: Emails** sensitive input. It sends a link to the public install page in an email to the email addresses provided here. The recipients do not have to be in your Bitrise team. If you're adding multiple email address, make sure to separate them with commas.
-  Please note that if the email address is associated with a Bitrise account, the user must be [watching](https://devcenter.bitrise.io/builds/configuring-notifications/#watching-an-app) the app. While the public install page is disabled, this input is ignored.
+  Please note that if the email address is associated with a Bitrise account, the user must be [watching](https://docs.bitrise.io/en/bitrise-ci/configure-builds/configuring-build-settings/configuring-email-notifications#watching-a-project) the project. While the public install page is disabled, this input is ignored.
   3. The public install page URLs are exported in the `BITRISE_PUBLIC_INSTALL_PAGE_URL` and `BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP` outputs. With the **Format for the BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP output** input, you can customize the output format of the public install page's multiple artifact URLs so that the next Step can render the output (for example, our **Send a Slack message** Step).
   Provide a language template description using [https://golang.org/pkg/text/template](https://golang.org/pkg/text/template) so that the **Deploy to Bitrise.io** Step can build the required custom output.
 
@@ -61,13 +61,13 @@ description: |-
   ### Troubleshooting
 
   - If the addresses in the **Notify: Emails** input did not get notified, check the **Enable public page for the App?** input. If it is set to `false`, no email is sent to these addresses. Users notified by the **Notify: User Roles** input still get an email with a link to the private install page.
-  - If there are no artifacts uploaded on the **APPS & ARTIFACTS tab**, then check the logs to see if the directory you used in the **Deploy directory or file path** input contained any artifacts.
-  - If the email is not received, we recommend, that you check if the email is associated with Bitrise account and if so, if the account is “watching” the app.
+  - If there are no artifacts uploaded on the **Artifacts** tab, then check the logs to see if the directory you used in the **Deploy directory or file path** input contained any artifacts.
+  - If the email is not received, we recommend, that you check if the email is associated with Bitrise account and if so, if the account is “watching” the project.
 
   ### Useful links
 
   - [Bitrise OTA app deployment](https://docs.bitrise.io/en/bitrise-ci/deploying/bitrise-ota-app-deployment)
-  - [Watching an app](https://devcenter.bitrise.io/builds/configuring-notifications/#watching-an-app)
+  - [Watching a project](https://docs.bitrise.io/en/bitrise-ci/configure-builds/configuring-build-settings/configuring-email-notifications#watching-a-project)
   - [Sharing files between Workflows in a Pipeline](https://devcenter.bitrise.io/en/steps-and-workflows/build-pipelines/configuring-a-bitrise-pipeline.html#sharing-files-between-workflows-in-a-pipeline)
   - [Viewing HTML reports](https://devcenter.bitrise.io/en/builds/build-data-and-troubleshooting/viewing-html-reports)
 
@@ -141,9 +141,9 @@ inputs:
   opts:
     category: Build Artifact Deployment
     title: "Notify: User Roles"
-    summary: Your App's user roles you want to notify.
+    summary: Your project's user roles you want to notify.
     description: |
-      Your App's user roles you want to notify.
+      Your project's user roles you want to notify.
       Separate the role names with commas.
       Possible role names:
 
@@ -159,16 +159,16 @@ inputs:
 
       `testers, developers`
 
-      If you want to notify everyone in the app's team, just specify `everyone`.
+      If you want to notify everyone in the project's team, just specify `everyone`.
 
       If you don't want to notify anyone, set this to `none`.
 - always_notify_user_groups:
   opts:
     category: Build Artifact Deployment
     title: "Notify: User Roles regardless of project watching preferences"
-    summary: Your App's user roles you want to notify regardless of the users' project watching preferences.
+    summary: Your project's user roles you want to notify regardless of the users' project watching preferences.
     description: |
-      Your App's user roles you want to notify regardless of the users' project watching preferences.
+      Your project's user roles you want to notify regardless of the users' project watching preferences.
       Separate the role names with commas.
       Possible role names:
 
@@ -184,7 +184,7 @@ inputs:
 
       `testers, developers`
 
-      If you want to notify everyone in the app's team, just specify `everyone`.
+      If you want to notify everyone in the project's team, just specify `everyone`.
 
       If you don't want to notify anyone, set this to `none`.
 - notify_email_list:
@@ -198,7 +198,7 @@ inputs:
       don't have to be in your team.
 
       Please note that if the email address is associated with a Bitrise account,
-      the user must be [watching](https://devcenter.bitrise.io/builds/configuring-notifications/#watching-an-app) the app.
+      the user must be [watching](https://docs.bitrise.io/en/bitrise-ci/configure-builds/configuring-build-settings/configuring-email-notifications#watching-a-project) the project.
 
       This option requires **Enable public page for the App?** to be `true`,
       otherwise no email is sent to these addresses.
