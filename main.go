@@ -134,6 +134,8 @@ func main() {
 		fail(logger, "public_install_page_url_map_format - %s", err)
 	}
 
+	logPublicPageState(config, logger)
+
 	pathProvider := pathutil.NewPathProvider()
 	tmpDir, err := pathProvider.CreateTempDir("__deploy-to-bitrise-io__")
 	if err != nil {
@@ -266,6 +268,20 @@ func loadSecrets() []string {
 	return values
 }
 
+func logPublicPageState(config Config, logger log.Logger) {
+	if config.IsPublicPageEnabled {
+		return
+	}
+
+	logger.Println()
+	logger.Infof("Public install page is disabled (is_enable_public_page: false).")
+	if config.NotifyEmailList != "" {
+		logger.Warnf("notify_email_list is set, but no email will be sent to these addresses: email notifications to custom addresses require the public install page.")
+		logger.Warnf("Recommended: add these people to the app (for example with the Testers role) and notify them with notify_user_groups or always_notify_user_groups instead.")
+	}
+	logger.Printf("Notified users (notify_user_groups, always_notify_user_groups) will get a link to the artifact's private details page, which requires a Bitrise login.")
+}
+
 func exportInstallPages(artifactURLCollection ArtifactURLCollection, config Config, exporter export.Exporter, logger log.Logger) error {
 	if len(artifactURLCollection.PublicInstallPageURLs) > 0 {
 		pages := mapURLsToInstallPages(artifactURLCollection.PublicInstallPageURLs)
@@ -280,6 +296,10 @@ func exportInstallPages(artifactURLCollection ArtifactURLCollection, config Conf
 			return fmt.Errorf("failed to export BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP, error: %s", err)
 		}
 		logger.Printf("A map of deployed files and their public install page urls is now available in the Environment Variable: BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP (value: %s)", value)
+	}
+	if !config.IsPublicPageEnabled {
+		logger.Printf("BITRISE_PUBLIC_INSTALL_PAGE_URL and BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP are not set, because is_enable_public_page is false.")
+		logger.Printf("Hint: use BITRISE_ARTIFACT_DETAILS_PAGE_URL (or BITRISE_ARTIFACT_DETAILS_PAGE_URL_MAP) to share a link to the artifact's private details page (Bitrise login required), for example in Slack messages.")
 	}
 	if len(artifactURLCollection.PermanentDownloadURLs) > 0 {
 		pages := mapURLsToInstallPages(artifactURLCollection.PermanentDownloadURLs)
