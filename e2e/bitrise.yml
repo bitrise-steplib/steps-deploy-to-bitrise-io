@@ -347,6 +347,16 @@ workflows:
         - deploy_path: ""
         - notify_user_groups: none
         - debug_mode: "true"
+    - script:
+        title: Clean up test results
+        is_always_run: true
+        inputs:
+        - content: |-
+            #!/bin/bash
+            set -ex
+            # The test results folder is shared with the build running the e2e tests.
+            # Empty it, so that build's own deploy step doesn't upload this test's report again.
+            rm -rf "${BITRISE_TEST_DEPLOY_DIR:?}"/*
 
   _setup:
     steps:
