@@ -9,7 +9,6 @@ app:
     # for local runs define them in .bitrise.secrets.yml
 
 workflows:
-  # `test_` prefix is used by Unified CI to filter tests to run
   test_build_artifacts:
     before_run:
     - _setup
