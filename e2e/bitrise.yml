@@ -355,8 +355,9 @@ workflows:
             #!/bin/bash
             set -ex
             # The test results folder is shared with the build running the e2e tests.
-            # Empty it, so that build's own deploy step doesn't upload this test's report again.
-            rm -rf "${BITRISE_TEST_DEPLOY_DIR:?}"/*
+            # Remove this test's report, so that build's own deploy step doesn't upload it again.
+            # Only the report is removed: the per-step folders belong to the Bitrise CLI.
+            rm -rf "${BITRISE_TEST_DEPLOY_DIR:?}"/*/multi_level_UI_tests
 
   _setup:
     steps:
