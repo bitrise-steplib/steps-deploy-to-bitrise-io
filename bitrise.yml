@@ -45,14 +45,3 @@ workflows:
     - git::https://github.com/bitrise-steplib/steps-readme-generator.git@main:
         inputs:
         - example_section: docs/examples.md
-
-  # Legacy workflows, used by the old CI webhooks.
-  # Remove them once the step's CI is fully moved to Unified CI.
-  test:
-    after_run:
-    - check
-
-  ci:
-    after_run:
-    - check
-    - e2e
