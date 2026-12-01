@@ -292,6 +292,7 @@ workflows:
         - build_api_token: $BITRISE_BUILD_API_TOKEN
         - deploy_path: ""
         - files_to_redact: $FILE_TO_REDACT
+        - notify_user_groups: none
         - debug_mode: "true"
     - script:
         is_always_run: true
@@ -325,6 +326,7 @@ workflows:
         - build_url: $BITRISE_BUILD_URL
         - build_api_token: $BITRISE_BUILD_API_TOKEN
         - deploy_path: 0_length_file.txt
+        - notify_user_groups: none
         - debug_mode: "true"
 
   test_test_results_deployment:
@@ -343,6 +345,7 @@ workflows:
         - build_url: $BITRISE_BUILD_URL
         - build_api_token: $BITRISE_BUILD_API_TOKEN
         - deploy_path: ""
+        - notify_user_groups: none
         - debug_mode: "true"
 
   _setup:
