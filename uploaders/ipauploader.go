@@ -16,7 +16,7 @@ func (u *Uploader) DeployIPA(item deployment.DeployableItem, buildURL, token, no
 		return nil, fmt.Errorf("failed to parse deployment info for %s: %w", pth, err)
 	}
 
-	if ipaInfo.ProvisioningInfo.IPAExportMethod == exportoptions.MethodAppStore {
+	if isEnablePublicPage && ipaInfo.ProvisioningInfo.IPAExportMethod == exportoptions.MethodAppStore {
 		u.logger.Warnf("is_enable_public_page is set, but public download isn't allowed for app-store distributions")
 		u.logger.Warnf("setting is_enable_public_page to false ...")
 		isEnablePublicPage = false
