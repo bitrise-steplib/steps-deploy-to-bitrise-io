@@ -26,6 +26,45 @@ type AppDeploymentMetaData struct {
 	IsEnablePublicPage     bool
 }
 
+// addAppDeploymentMetaData adds the installable artifact's metadata and notification settings
+// to the form data of the finish (multipart) upload request.
+func addAppDeploymentMetaData(data url.Values, appDeploymentMeta *AppDeploymentMetaData) error {
+	if appDeploymentMeta == nil {
+		return nil
+	}
+
+	var artifactInfoBytes []byte
+	var err error
+	if appDeploymentMeta.IOSArtifactInfo != nil {
+		artifactInfoBytes, err = json.Marshal(appDeploymentMeta.IOSArtifactInfo)
+	} else if appDeploymentMeta.AndroidArtifactInfo != nil {
+		artifactInfoBytes, err = json.Marshal(appDeploymentMeta.AndroidArtifactInfo)
+	} else {
+		err = fmt.Errorf("artifact metadata is missing")
+	}
+	if err != nil {
+		return fmt.Errorf("failed to marshal app deployment meta: %s", err)
+	}
+
+	if artifactInfo := string(artifactInfoBytes); artifactInfo != "" {
+		data["artifact_info"] = []string{artifactInfo}
+	}
+	if appDeploymentMeta.NotifyUserGroups != "" {
+		data["notify_user_groups"] = []string{appDeploymentMeta.NotifyUserGroups}
+	}
+	if appDeploymentMeta.AlwaysNotifyUserGroups != "" {
+		data["always_notify_user_groups"] = []string{appDeploymentMeta.AlwaysNotifyUserGroups}
+	}
+	if appDeploymentMeta.NotifyEmails != "" {
+		data["notify_emails"] = []string{appDeploymentMeta.NotifyEmails}
+	}
+	if appDeploymentMeta.IsEnablePublicPage {
+		data["is_enable_public_page"] = []string{"yes"}
+	}
+
+	return nil
+}
+
 type ArtifactArgs struct {
 	Path     string
 	FileSize int64 // bytes
