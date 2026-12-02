@@ -187,28 +187,10 @@ inputs:
       If you want to notify everyone in the project's team, just specify `everyone`.
 
       If you don't want to notify anyone, set this to `none`.
-- notify_email_list:
-  opts:
-    category: Build Artifact Deployment
-    title: "Notify: Emails"
-    description: |
-      Email addresses to notify. Separate them with commas.
-
-      You can specify any email address, the recipients
-      don't have to be in your team.
-
-      Please note that if the email address is associated with a Bitrise account,
-      the user must be [watching](https://docs.bitrise.io/en/bitrise-ci/configure-builds/configuring-build-settings/configuring-email-notifications#watching-a-project) the project.
-
-      This option requires **Enable public page for the App?** to be `true`,
-      otherwise no email is sent to these addresses.
-      Instead of enabling the public page, consider adding these people to the project
-      and notifying them with the **Notify: User Roles** input.
-    is_sensitive: true
 - is_enable_public_page: "false"
   opts:
-    category: Build Artifact Deployment
-    title: Enable public page for the App?
+    category: Public app install page
+    title: Enable public app install page
     description: |
       If this option is enabled, a public install page
       will be available with a long and random URL which can be shared
@@ -228,6 +210,24 @@ inputs:
     value_options:
     - "true"
     - "false"
+- notify_email_list:
+  opts:
+    category: Public app install page
+    title: "Notify: Emails"
+    description: |
+      Email addresses to notify. Separate them with commas.
+
+      You can specify any email address, the recipients
+      don't have to be in your team.
+
+      Please note that if the email address is associated with a Bitrise account,
+      the user must be [watching](https://docs.bitrise.io/en/bitrise-ci/configure-builds/configuring-build-settings/configuring-email-notifications#watching-a-project) the project.
+
+      This option requires **Enable public page for the App?** to be `true`,
+      otherwise no email is sent to these addresses.
+      Instead of enabling the public page, consider adding these people to the project
+      and notifying them with the **Notify: User Roles** input.
+    is_sensitive: true
 - bundletool_version: 1.15.0
   opts:
     category: Build Artifact Deployment
