@@ -39,12 +39,9 @@ func (u *Uploader) uploadSingle(buildURL, token string, artifact ArtifactArgs, a
 		return nil, fmt.Errorf("failed to create artifact (%s): %w", artifact.Path, err)
 	}
 
-	useIntermediateFileURLs := true
-	if item.ArchiveAsArtifact && item.IntermediateFileMeta != nil && len(tasks) > 1 {
-		// When the item is both a Build Artifact and an Intermediate File,
-		// only surface the artifact URLs from the Build Artifact task.
-		useIntermediateFileURLs = false
-	}
+	// When the item is both a Build Artifact and an Intermediate File,
+	// only surface the artifact URLs from the Build Artifact task.
+	useIntermediateFileURLs := !item.ArchiveAsArtifact || item.IntermediateFileMeta == nil || len(tasks) <= 1
 
 	var artifactURLs []ArtifactURLs
 	for _, task := range tasks {
@@ -248,36 +245,8 @@ func UploadArtifact(uploadURL string, artifact ArtifactArgs, contentType string,
 func finishArtifact(buildURL, token, artifactID string, appDeploymentMeta *AppDeploymentMetaData, logger log.Logger) (ArtifactURLs, error) {
 	// create form data
 	data := url.Values{"api_token": {token}}
-	if appDeploymentMeta != nil {
-		var artifactInfoBytes []byte
-		var err error
-		if appDeploymentMeta.IOSArtifactInfo != nil {
-			artifactInfoBytes, err = json.Marshal(appDeploymentMeta.IOSArtifactInfo)
-		} else if appDeploymentMeta.AndroidArtifactInfo != nil {
-			artifactInfoBytes, err = json.Marshal(appDeploymentMeta.AndroidArtifactInfo)
-		} else {
-			err = fmt.Errorf("artifact metadata is missing")
-		}
-		if err != nil {
-			return ArtifactURLs{}, fmt.Errorf("failed to marshal app deployment meta: %s", err)
-		}
-		artifactInfo := string(artifactInfoBytes)
-
-		if artifactInfo != "" {
-			data["artifact_info"] = []string{artifactInfo}
-		}
-		if appDeploymentMeta.NotifyUserGroups != "" {
-			data["notify_user_groups"] = []string{appDeploymentMeta.NotifyUserGroups}
-		}
-		if appDeploymentMeta.AlwaysNotifyUserGroups != "" {
-			data["always_notify_user_groups"] = []string{appDeploymentMeta.AlwaysNotifyUserGroups}
-		}
-		if appDeploymentMeta.NotifyEmails != "" {
-			data["notify_emails"] = []string{appDeploymentMeta.NotifyEmails}
-		}
-		if appDeploymentMeta.IsEnablePublicPage {
-			data["is_enable_public_page"] = []string{"yes"}
-		}
+	if err := addAppDeploymentMetaData(data, appDeploymentMeta); err != nil {
+		return ArtifactURLs{}, err
 	}
 
 	// ---
