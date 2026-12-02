@@ -33,7 +33,7 @@ description: |-
 
   If you need to share builds with people who can't be added to your Bitrise project, you can fall back to a public install page. For more information, see [Bitrise OTA app deployment](https://docs.bitrise.io/en/bitrise-ci/deploying/bitrise-ota-app-deployment).
 
-  1. Set the **Enable public page for the App?** input to `true` (default: `false`). It creates a public install page with a long and random URL. Anyone with the link can download the app, so prefer the private install page whenever possible.
+  1. Set the **Enable public app install page** input to `true` (default: `false`). It creates a public install page with a long and random URL. Anyone with the link can download the app, so prefer the private install page whenever possible.
   Public install pages are available for APKs and for Ad Hoc, Development and Enterprise IPAs. App Store IPAs never get a public install page.
   Ad Hoc and Development IPAs can only be installed on registered test devices, see [Installing an IPA file from the public install page](https://docs.bitrise.io/en/bitrise-ci/deploying/ios-deployment/installing-an-ipa-file-from-the-public-install-page).
   2. Optionally, set the **Notify: Emails** sensitive input. It sends a link to the public install page in an email to the email addresses provided here. The recipients do not have to be in your Bitrise team. If you're adding multiple email address, make sure to separate them with commas.
@@ -60,7 +60,7 @@ description: |-
 
   ### Troubleshooting
 
-  - If the addresses in the **Notify: Emails** input did not get notified, check the **Enable public page for the App?** input. If it is set to `false`, no email is sent to these addresses. Users notified by the **Notify: User Roles** input still get an email with a link to the private install page.
+  - If the addresses in the **Notify: Emails** input did not get notified, check the **Enable public app install page** input. If it is set to `false`, no email is sent to these addresses. Users notified by the **Notify: User Roles** input still get an email with a link to the private install page.
   - If there are no artifacts uploaded on the **Artifacts** tab, then check the logs to see if the directory you used in the **Deploy directory or file path** input contained any artifacts.
   - If the email is not received, we recommend, that you check if the email is associated with Bitrise account and if so, if the account is “watching” the project.
 
@@ -223,7 +223,7 @@ inputs:
       Please note that if the email address is associated with a Bitrise account,
       the user must be [watching](https://docs.bitrise.io/en/bitrise-ci/configure-builds/configuring-build-settings/configuring-email-notifications#watching-a-project) the project.
 
-      This option requires **Enable public page for the App?** to be `true`,
+      This option requires **Enable public app install page** to be `true`,
       otherwise no email is sent to these addresses.
       Instead of enabling the public page, consider adding these people to the project
       and notifying them with the **Notify: User Roles** input.
@@ -377,13 +377,13 @@ outputs:
     title: Public Install Page URL
     description: |-
       Public Install Page's URL, if the
-      *Enable public page for the App?* option was *enabled*.
+      *Enable public app install page* option was *enabled*.
 - BITRISE_PUBLIC_INSTALL_PAGE_URL_MAP:
   opts:
     title: Map of filenames and Public Install Page URLs
     description: |-
       Public Install Page URLs by the artifact's file path.
-      Only set it if the *Enable public page for the App?* option was *enabled*.
+      Only set it if the *Enable public app install page* option was *enabled*.
 
       The default format is `KEY1=>VALUE|KEY2=>VALUE` but is controlled by the `public_install_page_url_map_format` input
 
